@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bardella attaque le pauvre Mélenchon</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Bouton rouge en haut à droite */
+    #rotate-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: red;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* Conteneur des images */
+    .image-pair {
+      display: flex;
+      align-items: center;
+      position: relative;
+      gap: 10px; /* petit espace pour la batte */
+    }
+
+    .image-pair img {
+      display: block;
+      max-width: 28vw;
+      height: auto;
+      border-radius: 0;
+      box-shadow: none;
+      background: #ffffff;
+    }
+
+    /* Batte */
+    #batte {
+      position: absolute;
+      width: 60px; /* ajustable selon la taille des images */
+      height: auto;
+      left: 50%; /* position initiale : milieu de l'espace */
+      transform: translate(-50%, -50%) rotate(0deg);
+      top: 50%;
+      transform-origin: left center; /* pivot à la base gauche */
+      transition: transform 0.5s ease;
+    }
+  </style>
+</head>
+<body>
+  <button id="rotate-btn">Attaque Mélenchon !</button>
+
+  <div class="image-pair" role="group" aria-label="Images Bardella et Mélenchon">
+    <img src="bardella.png" alt="Bardella" id="bardella" />
+    <img src="melenchon.png" alt="Mélenchon" id="melenchon" />
+  </div>
+
+  <img src="batte-baseball-mousse-72110-460x646.jpg" alt="Batte en mousse" id="batte" />
+
+  <script>
+    const batte = document.getElementById('batte');
+    let rotated = false;
+
+    document.getElementById('rotate-btn').addEventListener('click', () => {
+      if (!rotated) {
+        // tourner la batte de 90° pour qu'elle touche Melenchon
+        batte.style.transform = 'translate(-50%, -50%) rotate(90deg)';
+        rotated = true;
+      } else {
+        batte.style.transform = 'translate(-50%, -50%) rotate(0deg)';
+        rotated = false;
+      }
+    });
+  </script>
+</body>
+</html>
+
